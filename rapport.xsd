@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    
+    <!-- Type simple pour l'etat du mandat -->
+    <xs:simpleType name="EtatMandat">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="reçu"/>
+            <xs:enumeration value="non_reçu"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    
+    <!-- Type complexe pour l'expediteur et le destinataire -->
+    <xs:complexType name="PersonneType">
+        
+        <xs:attribute name="cin"
+            type="xs:string"
+            use="required"/>
+        
+        <xs:attribute name="nom"
+            type="xs:string"
+            use="required"/>
+        
+        <xs:attribute name="prenom"
+            type="xs:string"
+            use="required"/>
+        
+        <xs:attribute name="ville"
+            type="xs:string"
+            use="required"/>
+        
+    </xs:complexType>
+    
+    
+    <!-- Type complexe pour un mandat -->
+    <xs:complexType name="MandatType">
+        
+        <xs:sequence>
+            
+            <xs:element name="expediteur"
+                type="PersonneType"/>
+            
+            <xs:element name="destinataire"
+                type="PersonneType"/>
+            
+        </xs:sequence>
+        
+        <xs:attribute name="num"
+            type="xs:positiveInteger"
+            use="required"/>
+        
+        <xs:attribute name="date"
+            type="xs:date"
+            use="required"/>
+        
+        <xs:attribute name="montant"
+            type="xs:decimal"
+            use="required"/>
+        
+        <xs:attribute name="etat"
+            type="EtatMandat"
+            use="required"/>
+        
+    </xs:complexType>
+    
+    
+    <!-- Element racine du document -->
+    <xs:element name="rapport">
+        
+        <xs:complexType>
+            
+            <xs:sequence>
+                
+                <xs:element name="mandat"
+                    type="MandatType"
+                    minOccurs="1"
+                    maxOccurs="unbounded"/>
+                
+            </xs:sequence>
+            
+        </xs:complexType>
+        
+    </xs:element>
+    
+</xs:schema>
+
